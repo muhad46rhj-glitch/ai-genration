@@ -24,4 +24,11 @@ SEPIA_M = np.array([[0.272,0.534,0.131],[0.349,0.686,0.168],[0.393,0.769,0.189]]
 def apply(img, t):
     if t == "SEPIA": return np.clip(cv2.transform(img, SEPIA_M), 0, 255).astype(np.uint8)
     if t == "NEGATIVE": return cv2.bitwise_not(img)
-    if t == "BLUR"
+    if t == "BLUR":return cv.2GaussianBlur(img,(15,15),0)
+    if t == "GLITCH":
+        h,w = img,shape[:2]; r,g,b = img[:,:2], img[:,:,1], img[:,:,0]
+        return cv2.mcrge([np.roll(b, -init(0.02*w), 1), g, np.roll(r, int(0.04*w),1)])
+    if t == "EDGE": return cv2.Canny(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
+    if t == "CARTOON":
+        h,w = img.shape[:2]; r,g,b = img[:,:,2], img[:,:,1], img[:,:,0]
+        return cv2.merge([np.roll(b, -init(0.02*w),1)])
